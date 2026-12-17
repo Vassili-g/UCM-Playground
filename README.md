@@ -33,12 +33,14 @@ disponible, notez que les icônes n'ont pas été jugées.
 
 | Composant | Cas de recette |
 |---|---|
-| `Button` | Variantes et états d'un bouton |
+| `Icon` | Icône à glyphe remplaçable, composée par les trois suivants |
+| `Button` | Variantes et états d'un bouton, deux pièces internes (`.sizeWrapperButton`, `.Ring`) |
 | `TileLink` | Tuile de navigation |
-| `Alert` | Composition de `Button` dans l'action |
+| `Alert` | Composition d'`Icon` et de `Button` dans l'action |
 | `StressTest` | Structures variables, imbrication, grilles et placement absolu |
 
-Les quatre contrats sont en **13.0**. Le fichier de tokens est au format **2**.
+`Icon`, `Button`, `TileLink` et `Alert` sont en **15.0**, exportés le 16 décembre
+2026. `StressTest` est encore en **13.0**. Le fichier de tokens est au format **4**.
 Le CLI est épinglé en **0.4.121** et l'adaptateur TypeScript en **0.3.122** dans
 [package.json](./package.json) ; le [workflow](./.github/workflows/ucm.yml)
 lance le CLI installé. Ces versions décrivent le corpus de recette ; elles peuvent différer du build de Toolkit.
@@ -53,8 +55,9 @@ ucm.config.json         chemins des exports et configuration des modes
 ```
 
 La galerie propose les marques `intencial` et `marque-2` par `data-brand`
-sur `<html>`. La configuration associe cet attribut à l'axe
-`color-brand-tokens`. Elle ne déclare pas d'axe de thème clair/sombre.
+sur `<html>`. La configuration associe cet attribut à l'axe `brands`. L'axe
+`theme` garde l'attribut par défaut, `data-theme`, et la galerie reste en
+`light`.
 
 ## Reconstruire un composant à froid, puis le regarder
 

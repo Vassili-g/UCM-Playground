@@ -2,6 +2,6 @@
   "components": "src/components",
   "tokens": "src/tokens/tokens.json",
   "implementation": "{dir}/{id}.tsx",
-  "modes": { "color-brand-tokens": "data-brand" },
+  "modes": { "brands": "data-brand" },
   "css": { "fontFamilyFallback": "sans-serif" }
 }
