@@ -1,0 +1,45 @@
+/* Transcription statique de TileLink.contract.json (vue v1, structure st1). */
+.tilelink {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--components-tilelink-size-width);
+  height: var(--components-tilelink-size-height);
+  text-decoration: none;
+}
+
+.tilelink__icon {
+  display: inline-flex;
+}
+
+/* variants : états du plus faible au plus fort (precedence : hover, default). */
+.tilelink[data-variant="info"] {
+  background-color: var(--components-tilelink-color-info-default-background);
+}
+.tilelink[data-variant="info"] .tilelink__icon {
+  color: var(--components-tilelink-color-info-default-foreground);
+  fill: var(--components-tilelink-color-info-default-foreground);
+}
+.tilelink[data-variant="success"] {
+  background-color: var(--components-tilelink-color-success-default-background);
+}
+.tilelink[data-variant="success"] .tilelink__icon {
+  color: var(--components-tilelink-color-success-default-foreground);
+  fill: var(--components-tilelink-color-success-default-foreground);
+}
+.tilelink[data-variant="info"]:hover {
+  background-color: var(--components-tilelink-color-info-hover-background);
+}
+.tilelink[data-variant="info"]:hover .tilelink__icon {
+  color: var(--components-tilelink-color-info-hover-foreground);
+  fill: var(--components-tilelink-color-info-hover-foreground);
+}
+.tilelink[data-variant="success"]:hover {
+  background-color: var(--components-tilelink-color-success-hover-background);
+}
+.tilelink[data-variant="success"]:hover .tilelink__icon {
+  color: var(--components-tilelink-color-success-hover-foreground);
+  fill: var(--components-tilelink-color-success-hover-foreground);
+}

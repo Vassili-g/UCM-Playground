@@ -6,6 +6,8 @@ import type { ButtonColor, ButtonSize, ButtonVariant } from "./components/Button
 import { Alert } from "./components/Alert/Alert";
 import type { AlertType, AlertVariant } from "./components/Alert/Alert";
 import { Icon } from "./components/Icon/Icon";
+import { TileLink } from "./components/TileLink/TileLink";
+import type { TileLinkVariant } from "./components/TileLink/TileLink";
 
 function Menu<T extends string>({
   libelle,
@@ -128,6 +130,27 @@ function SectionAlert() {
   );
 }
 
+const TILELINK_VARIANTS: readonly TileLinkVariant[] = ["info", "success"];
+const TILELINK_SIZES = ["small", "medium", "large", "extra-large"] as const;
+
+function SectionTileLink() {
+  const [size, setSize] = useState<(typeof TILELINK_SIZES)[number]>("large");
+
+  return (
+    <Section
+      titre="TileLink"
+      aide="Deux variantes (info, success). L'état hover se joue en survolant la tuile."
+      controles={<Menu libelle="Taille de l'icône" valeur={size} options={TILELINK_SIZES} onChange={setSize} />}
+    >
+      {TILELINK_VARIANTS.map((variant) => (
+        <Case key={variant} titre={variant}>
+          <TileLink variant={variant} size={size} href="#" />
+        </Case>
+      ))}
+    </Section>
+  );
+}
+
 const MARQUES =["intencial", "marque-2"] as const;
 
 export function App() {
@@ -149,6 +172,7 @@ export function App() {
       <SectionIcon />
       <SectionButton />
       <SectionAlert />
+      <SectionTileLink />
     </main>
   );
 }
