@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 // Bascule sert aux sections qui ont des props booléennes.
-import { Case, Section } from "./galerie";
+import { Bascule, Case, Section } from "./galerie";
+import { Button } from "./components/Button/Button";
+import type { ButtonColor, ButtonSize, ButtonVariant } from "./components/Button/Button";
 import { Icon } from "./components/Icon/Icon";
 
 function Menu<T extends string>({
@@ -46,6 +48,50 @@ function SectionIcon() {
   );
 }
 
+const BUTTON_COLORS: readonly ButtonColor[] = ["primary", "secondary", "info", "success", "warning", "danger"];
+const BUTTON_VARIANTS: readonly ButtonVariant[] = ["contained", "outlined", "text"];
+const BUTTON_SIZES: readonly ButtonSize[] = ["medium", "large", "small"];
+
+function SectionButton() {
+  const [size, setSize] = useState<ButtonSize>("medium");
+  const [disabled, setDisabled] = useState(false);
+  const [label, setLabel] = useState(true);
+  const [iconLeft, setIconLeft] = useState(true);
+  const [iconRight, setIconRight] = useState(true);
+
+  return (
+    <Section
+      titre="Button"
+      aide="Trois variantes × six couleurs. Les états hover, focus (touche Tab) et pressed se jouent au pointeur et au clavier ; disabled par la bascule."
+      controles={
+        <>
+          <Menu libelle="Taille" valeur={size} options={BUTTON_SIZES} onChange={setSize} />
+          <Bascule actif={disabled} libelle="disabled" onChange={setDisabled} />
+          <Bascule actif={label} libelle="label" onChange={setLabel} />
+          <Bascule actif={iconLeft} libelle="iconLeft" onChange={setIconLeft} />
+          <Bascule actif={iconRight} libelle="iconRight" onChange={setIconRight} />
+        </>
+      }
+    >
+      {BUTTON_VARIANTS.flatMap((variant) =>
+        BUTTON_COLORS.map((color) => (
+          <Case key={`${variant}-${color}`} titre={`${variant} · ${color}`}>
+            <Button
+              color={color}
+              variant={variant}
+              size={size}
+              disabled={disabled}
+              label={label}
+              iconLeft={iconLeft}
+              iconRight={iconRight}
+            />
+          </Case>
+        )),
+      )}
+    </Section>
+  );
+}
+
 const MARQUES =["intencial", "marque-2"] as const;
 
 export function App() {
@@ -65,6 +111,7 @@ export function App() {
         <Menu libelle="Marque" valeur={marque} options={MARQUES} onChange={setMarque} />
       </header>
       <SectionIcon />
+      <SectionButton />
     </main>
   );
 }

@@ -1,0 +1,148 @@
+/*
+ * Transcription statique des états de Button (`stateModel`) : les sélecteurs
+ * publiés — :hover, :focus-visible, :active, [disabled] — s'écrivent du plus
+ * faible au plus fort, pour que l'ordre du fichier fasse gagner l'état que
+ * `precedence` place en tête (disabled > pressed > focus > hover > default).
+ *
+ * Les valeurs viennent de `Button.tsx`, qui pose sur le bouton une propriété
+ * personnalisée par état et par rôle (--ucm-bg-<état>, --ucm-fg-<état>,
+ * --ucm-bc-<état>, --ucm-bw-<état>, --ucm-rc, --ucm-rw). Ce ne sont pas des
+ * variables de token : elles portent seulement la référence du contrat de la
+ * variante courante. Une propriété absente rend la déclaration invalide à la
+ * lecture, donc sans valeur : le contrat ne publie alors rien à peindre.
+ */
+
+/* Hôte (st1/st2) : ligne, hug en largeur et en hauteur. Le reste est la remise
+   à zéro du <button> natif. */
+.ucm-button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: fit-content;
+  height: fit-content;
+}
+
+/* L'anneau de focus remplace l'indicateur natif. */
+.ucm-button:focus-visible {
+  outline: none;
+}
+
+/* Pièce .sizeWrapperButton (st3/st5/st6) : sa taille, son espacement et son
+   rayon viennent de Button.tsx. Elle porte le fond, le texte et le contour. */
+.ucm-button__piece {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  background-color: var(--ucm-bg-default);
+  color: var(--ucm-fg-default);
+  fill: var(--ucm-fg-default);
+  box-shadow: inset 0 0 0 var(--ucm-bw-default) var(--ucm-bc-default);
+}
+
+.ucm-button:hover .ucm-button__piece {
+  background-color: var(--ucm-bg-hover);
+  color: var(--ucm-fg-hover);
+  fill: var(--ucm-fg-hover);
+  box-shadow: inset 0 0 0 var(--ucm-bw-hover) var(--ucm-bc-hover);
+}
+
+.ucm-button:focus-visible .ucm-button__piece {
+  background-color: var(--ucm-bg-focus);
+  color: var(--ucm-fg-focus);
+  fill: var(--ucm-fg-focus);
+  box-shadow: inset 0 0 0 var(--ucm-bw-focus) var(--ucm-bc-focus);
+}
+
+.ucm-button:active .ucm-button__piece {
+  background-color: var(--ucm-bg-pressed);
+  color: var(--ucm-fg-pressed);
+  fill: var(--ucm-fg-pressed);
+  box-shadow: inset 0 0 0 var(--ucm-bw-pressed) var(--ucm-bc-pressed);
+}
+
+.ucm-button[disabled] .ucm-button__piece {
+  background-color: var(--ucm-bg-disabled);
+  color: var(--ucm-fg-disabled);
+  fill: var(--ucm-fg-disabled);
+  box-shadow: inset 0 0 0 var(--ucm-bw-disabled) var(--ucm-bc-disabled);
+}
+
+/* Les icônes (dépendance Icon) prennent la peinture `foreground` que leur
+   propriétaire leur donne. */
+.ucm-button__icone {
+  display: flex;
+}
+
+.ucm-button__icone * {
+  color: inherit !important;
+  fill: inherit !important;
+}
+
+/* Pièce .Ring (st2 + st4) : hors du flux, accrochée aux quatre bords, tracé
+   `inside`. Elle n'existe que dans l'état de focus effectif : focus clavier,
+   ni pressé ni désactivé. */
+.ucm-button__anneau {
+  display: none;
+  position: absolute;
+  top: -4px;
+  right: -4.5px;
+  bottom: -4px;
+  left: -4.5px;
+  border-radius: var(--layout-radius-lg);
+  box-shadow: inset 0 0 0 var(--ucm-rw) var(--ucm-rc);
+}
+
+.ucm-button:focus-visible:not(:active):not([disabled]) .ucm-button__anneau {
+  display: block;
+}
+
+/* Couleurs forcées : les contours restent perceptibles. */
+@media (forced-colors: active) {
+  .ucm-button__piece {
+    box-shadow: none;
+    outline: var(--ucm-bw-default) solid transparent;
+    outline-offset: calc(var(--ucm-bw-default) * -1);
+  }
+
+  .ucm-button:hover .ucm-button__piece {
+    box-shadow: none;
+    outline: var(--ucm-bw-hover) solid transparent;
+    outline-offset: calc(var(--ucm-bw-hover) * -1);
+  }
+
+  .ucm-button:focus-visible .ucm-button__piece {
+    box-shadow: none;
+    outline: var(--ucm-bw-focus) solid transparent;
+    outline-offset: calc(var(--ucm-bw-focus) * -1);
+  }
+
+  .ucm-button:active .ucm-button__piece {
+    box-shadow: none;
+    outline: var(--ucm-bw-pressed) solid transparent;
+    outline-offset: calc(var(--ucm-bw-pressed) * -1);
+  }
+
+  .ucm-button[disabled] .ucm-button__piece {
+    box-shadow: none;
+    outline: var(--ucm-bw-disabled) solid transparent;
+    outline-offset: calc(var(--ucm-bw-disabled) * -1);
+  }
+
+  .ucm-button__anneau {
+    box-shadow: none;
+    outline: var(--ucm-rw) solid transparent;
+    outline-offset: calc(var(--ucm-rw) * -1);
+  }
+}
