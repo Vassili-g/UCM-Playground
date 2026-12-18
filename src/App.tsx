@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Bascule, Case, Section } from "./galerie";
 import { Button } from "./components/Button/Button";
 import type { ButtonColor, ButtonSize, ButtonVariant } from "./components/Button/Button";
+import { Alert } from "./components/Alert/Alert";
+import type { AlertType, AlertVariant } from "./components/Alert/Alert";
 import { Icon } from "./components/Icon/Icon";
 
 function Menu<T extends string>({
@@ -92,6 +94,40 @@ function SectionButton() {
   );
 }
 
+const ALERT_TYPES: readonly AlertType[] = ["info", "success", "warning", "danger"];
+const ALERT_VARIANTS: readonly AlertVariant[] = ["filled", "outlined"];
+const ALERT_SIZES = ["small", "medium", "large", "extra-large"] as const;
+
+function SectionAlert() {
+  const [size, setSize] = useState<(typeof ALERT_SIZES)[number]>("medium");
+  const [title, setTitle] = useState(true);
+  const [action, setAction] = useState(true);
+  const [icon, setIcon] = useState(true);
+
+  return (
+    <Section
+      titre="Alert"
+      aide="Quatre types × deux variantes, soit les huit variants du contrat."
+      controles={
+        <>
+          <Menu libelle="Taille de l'icône" valeur={size} options={ALERT_SIZES} onChange={setSize} />
+          <Bascule actif={title} libelle="title" onChange={setTitle} />
+          <Bascule actif={action} libelle="action" onChange={setAction} />
+          <Bascule actif={icon} libelle="icon" onChange={setIcon} />
+        </>
+      }
+    >
+      {ALERT_TYPES.flatMap((type) =>
+        ALERT_VARIANTS.map((variant) => (
+          <Case key={`${type}-${variant}`} titre={`${type} · ${variant}`}>
+            <Alert type={type} variant={variant} size={size} title={title} action={action} icon={icon} />
+          </Case>
+        )),
+      )}
+    </Section>
+  );
+}
+
 const MARQUES =["intencial", "marque-2"] as const;
 
 export function App() {
@@ -112,6 +148,7 @@ export function App() {
       </header>
       <SectionIcon />
       <SectionButton />
+      <SectionAlert />
     </main>
   );
 }
