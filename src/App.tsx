@@ -4,6 +4,7 @@ import { Button } from "./components/Button/Button";
 import { TileLink } from "./components/TileLink/TileLink";
 import { Alert } from "./components/Alert/Alert";
 import { StressTest } from "./components/StressTest/StressTest";
+import { Icon } from "./components/Icon/Icon";
 
 const COLORS = ["secondary", "primary", "info", "success", "warning", "error"] as const;
 const VARIANTS = ["contained", "outlined", "text"] as const;
@@ -131,7 +132,25 @@ function SectionStressTest() {
   );
 }
 
-const MARQUES = ["intencial", "marque-2"] as const;
+const ICON_SIZES = ["small", "medium", "large", "extra-large"] as const;
+
+function SectionIcon() {
+  const [size, setSize] = useState<(typeof ICON_SIZES)[number]>("medium");
+
+  return (
+    <Section
+      titre="Icon"
+      aide="Quatre tailles. Le glyphe par défaut est square-dashed."
+      controles={<Menu libelle="Taille" valeur={size} options={ICON_SIZES} onChange={setSize} />}
+    >
+      <Case titre={size}>
+        <Icon size={size} />
+      </Case>
+    </Section>
+  );
+}
+
+const MARQUES =["intencial", "marque-2"] as const;
 
 export function App() {
   const [marque, setMarque] = useState<(typeof MARQUES)[number]>("intencial");
@@ -145,8 +164,8 @@ export function App() {
       <header>
         <h1>Galerie des composants</h1>
         <p>
-          Quatre composants reconstruits à froid depuis leurs contrats UCM :
-          Button, TileLink, Alert, StressTest.
+          Cinq composants reconstruits à froid depuis leurs contrats UCM :
+          Button, TileLink, Alert, StressTest, Icon.
         </p>
         <Menu libelle="Marque" valeur={marque} options={MARQUES} onChange={setMarque} />
       </header>
@@ -154,6 +173,7 @@ export function App() {
       <SectionTileLink />
       <SectionAlert />
       <SectionStressTest />
+      <SectionIcon />
     </main>
   );
 }
