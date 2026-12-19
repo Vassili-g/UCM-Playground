@@ -5,4 +5,4 @@ description: Implémenter ou modifier un composant décrit par un fichier *.cont
 
 Lancer `node node_modules/@ucm-kit/cli/src/ucm.mjs guide <chemin du contrat>`, la CLI installée du repository, puis suivre sa sortie.
 
-Sans CLI installée, lancer `npx --yes @ucm-kit/cli@0.4.165 guide <chemin du contrat>`.
+Sans CLI installée, lancer `npx --yes @ucm-kit/cli@0.4.166 guide <chemin du contrat>`.
