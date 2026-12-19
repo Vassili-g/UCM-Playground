@@ -1,135 +1,227 @@
-import type { HTMLAttributes, ReactNode } from "react";
-import { Icone } from "../../Icone";
-import { Button, type ButtonProps } from "../Button/Button";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { Button } from "../Button/Button";
+import type { ButtonColor } from "../Button/Button";
+import { Icon } from "../Icon/Icon";
+import type { IconSize } from "../Icon/Icon";
 
-/** `{chemin.du.token}` → `var(--chemin-du-token)`, comme style-dictionary.config.mjs. */
-function token(reference: string): string {
-  const chemin = reference.slice(1, -1);
-  return `var(--${chemin
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")})`;
+export type AlertType = "info" | "success" | "warning" | "danger";
+export type AlertVariant = "filled" | "outlined";
+
+export interface AlertProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
+  /** Axe `type` du contrat. */
+  type?: AlertType;
+  /** Axe `variant` du contrat. */
+  variant?: AlertVariant;
+  /** Prop booléenne `title` : affiche ou masque le titre. */
+  title?: boolean;
+  /** Prop booléenne `action` : affiche ou masque le bouton d'action. */
+  action?: boolean;
+  /** Prop booléenne `icon` : affiche ou masque l'icône. */
+  icon?: boolean;
+  /** Prop `size`, exposée depuis l'Icon du slot `icon`. */
+  size?: IconSize;
+  /** Prop `glyph` (instance-swap), exposée depuis l'Icon du slot `icon`. L'icône étant `strict`, le contrat impose `figmaName` : la valeur n'est pas appliquée. */
+  glyph?: string;
+  /** Ajout applicatif : le texte du titre (le contrat n'expose aucune prop de texte). */
+  titre?: ReactNode;
+  /** Ajout applicatif : le texte du libellé du bouton d'action. */
+  libelleAction?: ReactNode;
+  /** Ajout applicatif : le texte de la description. */
+  children?: ReactNode;
 }
 
-type Severity = "info" | "success" | "warning" | "error";
-type Variant = "standard" | "outlined";
+interface Contour {
+  color: string;
+  width: string;
+}
 
-interface VariantEntry {
+/** Les `tokens` et `strokes` du renvoi, plus l'icône `strict` de la vue et la couleur du bouton d'action de l'échantillon. */
+interface Peinture {
   background?: string;
-  icon: string;
   foreground: string;
-  border?: string;
-  iconName: string;
+  border?: Contour;
+  icone: string;
+  bouton: ButtonColor;
 }
 
-/** Transcrit `variants[]` : une entrée par combinaison `severity|variant`. */
-const VARIANTS: Record<string, VariantEntry> = {
-  "info|standard": { background: "{components.alert.colors.info.standard.background}", icon: "{components.alert.colors.info.standard.icon}", foreground: "{components.alert.colors.info.standard.foreground}", iconName: "circle-info" },
-  "info|outlined": { icon: "{components.alert.colors.info.outlined.icon}", foreground: "{components.alert.colors.info.outlined.foreground}", border: "{components.alert.colors.info.outlined.border}", iconName: "circle-info" },
-  "success|standard": { background: "{components.alert.colors.success.standard.background}", icon: "{components.alert.colors.success.standard.icon}", foreground: "{components.alert.colors.success.standard.foreground}", iconName: "circle-check" },
-  "success|outlined": { icon: "{components.alert.colors.success.outlined.icon}", foreground: "{components.alert.colors.success.outlined.foreground}", border: "{components.alert.colors.success.outlined.border}", iconName: "circle-check" },
-  "warning|standard": { background: "{components.alert.colors.warning.standard.background}", icon: "{components.alert.colors.warning.standard.icon}", foreground: "{components.alert.colors.warning.standard.foreground}", iconName: "triangle-exclamation" },
-  "warning|outlined": { icon: "{components.alert.colors.warning.outlined.icon}", foreground: "{components.alert.colors.warning.outlined.foreground}", border: "{components.alert.colors.warning.outlined.border}", iconName: "triangle-exclamation" },
-  "error|standard": { background: "{components.alert.colors.error.standard.background}", icon: "{components.alert.colors.error.standard.icon}", foreground: "{components.alert.colors.error.standard.foreground}", iconName: "triangle-exclamation" },
-  "error|outlined": { icon: "{components.alert.colors.error.outlined.icon}", foreground: "{components.alert.colors.error.outlined.foreground}", border: "{components.alert.colors.error.outlined.border}", iconName: "triangle-exclamation" },
+/**
+ * Table littérale des variants, dans l'ordre de `structure.variantAxes` :
+ * type, variant. Chaque entrée recopie `variants[].tokens` et `strokes`
+ * (toutes les `align` valent `inside`), l'icône de `viewIcons` de sa vue et la
+ * couleur du Button de son échantillon. Un champ absent signifie que le contrat
+ * ne publie rien à peindre.
+ */
+const VARIANTS: Record<AlertType, Record<AlertVariant, Peinture>> = {
+  info: {
+    filled: {
+      background: "var(--components-alert-color-info-filled-background)",
+      foreground: "var(--components-alert-color-info-filled-foreground)",
+      icone: "circle-info",
+      bouton: "info",
+    },
+    outlined: {
+      foreground: "var(--components-alert-color-info-outlined-foreground)",
+      border: { color: "var(--components-alert-color-info-outlined-foreground)", width: "var(--components-alert-size-stroke-weight)" },
+      icone: "circle-info",
+      bouton: "info",
+    },
+  },
+  success: {
+    filled: {
+      background: "var(--components-alert-color-success-filled-background)",
+      foreground: "var(--components-alert-color-success-filled-foreground)",
+      icone: "circle-check",
+      bouton: "success",
+    },
+    outlined: {
+      foreground: "var(--components-alert-color-success-outlined-foreground)",
+      border: { color: "var(--components-alert-color-success-outlined-foreground)", width: "var(--components-alert-size-stroke-weight)" },
+      icone: "circle-check",
+      bouton: "success",
+    },
+  },
+  warning: {
+    filled: {
+      background: "var(--components-alert-color-warning-filled-background)",
+      foreground: "var(--components-alert-color-warning-filled-foreground)",
+      icone: "triangle-exclamation",
+      bouton: "warning",
+    },
+    outlined: {
+      foreground: "var(--components-alert-color-warning-outlined-foreground)",
+      border: { color: "var(--components-alert-color-warning-outlined-foreground)", width: "var(--components-alert-size-stroke-weight)" },
+      icone: "triangle-exclamation",
+      bouton: "warning",
+    },
+  },
+  danger: {
+    filled: {
+      background: "var(--components-alert-color-danger-filled-background)",
+      foreground: "var(--components-alert-color-danger-filled-foreground)",
+      icone: "triangle-exclamation",
+      bouton: "danger",
+    },
+    outlined: {
+      foreground: "var(--components-alert-color-danger-outlined-foreground)",
+      border: { color: "var(--components-alert-color-danger-outlined-foreground)", width: "var(--components-alert-size-stroke-weight)" },
+      icone: "triangle-exclamation",
+      bouton: "danger",
+    },
+  },
 };
 
-const ICON_SIZE = token("{components.icons.sizes.base}");
-const BORDER_WIDTH = token("{layouts.stroke.outline}");
+/** Style de texte `body.large` (usage `ty1` sur le slot `label.label`). */
+const TYPOGRAPHIE_TITRE: CSSProperties = {
+  fontFamily: "var(--primitives-fontfamily-base)",
+  fontSize: "var(--typography-body-large-font-size)",
+  fontWeight: "var(--typography-body-large-font-weight)",
+  lineHeight: "var(--typography-body-large-line-height)",
+  letterSpacing: "var(--typography-body-large-letter-spacing)",
+};
 
-export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
-  severity: Severity;
-  variant: Variant;
-  /** Affiche ou masque l'icône. */
-  icon?: boolean;
-  /** Affiche ou masque le titre. */
-  title?: boolean;
-  /** Affiche ou masque le bouton d'action. */
-  action?: boolean;
-  /** Contenu du titre, remplaçable. */
-  titleContent?: ReactNode;
-  /** Contenu de la description, remplaçable. */
-  children?: ReactNode;
-  /** Props transmises au bouton d'action, par défaut celles de l'échantillon. */
-  actionButtonProps?: Partial<ButtonProps>;
-}
+/** Style de texte `body.small` (usage `ty1` sur le slot `label.label-2`). */
+const TYPOGRAPHIE_DESCRIPTION: CSSProperties = {
+  fontFamily: "var(--primitives-fontfamily-base)",
+  fontSize: "var(--typography-body-small-font-size)",
+  fontWeight: "var(--typography-body-small-font-weight)",
+  lineHeight: "var(--typography-body-small-line-height)",
+  letterSpacing: "var(--typography-body-small-letter-spacing)",
+};
 
 export function Alert({
-  severity,
-  variant,
-  icon = true,
+  type = "info",
+  variant = "filled",
   title = true,
   action = true,
-  titleContent = "Titre",
+  icon = true,
+  size,
+  titre = "Titre",
+  libelleAction,
   children = "Description",
-  actionButtonProps,
   style,
-  ...rest
+  ...natifs
 }: AlertProps) {
-  const entry = VARIANTS[`${severity}|${variant}`];
+  const peinture = VARIANTS[type][variant];
+
+  const racine: CSSProperties = {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    alignItems: "center",
+    width: "100%",
+    height: "fit-content",
+    gap: "var(--components-alert-size-gap)",
+    paddingInline: "var(--components-alert-size-padding-x)",
+    paddingBlock: "var(--components-alert-size-padding-y)",
+    borderRadius: "var(--components-alert-size-radius)",
+    backgroundColor: peinture.background,
+    color: peinture.foreground,
+    fill: peinture.foreground,
+    // Contour sans `inLayout` : dessiné vers l'intérieur, hors de la boîte.
+    boxShadow: peinture.border
+      ? `inset 0 0 0 ${peinture.border.width} ${peinture.border.color}`
+      : undefined,
+  };
+
+  // Contour de secours en couleurs forcées : il remplace `box-shadow`.
+  const contourDeSecours: CSSProperties | undefined = peinture.border
+    ? {
+        outline: `${peinture.border.width} solid transparent`,
+        outlineOffset: `calc(${peinture.border.width} * -1)`,
+      }
+    : undefined;
+
+  const libelle: CSSProperties = {
+    flexGrow: 1,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "flex-start",
+  };
+
+  const actionSlot: CSSProperties = {
+    alignSelf: "stretch",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+  };
 
   return (
-    <div
-      {...rest}
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        width: "stretch",
-        height: "fit-content",
-        justifyContent: "flex-start",
-        alignItems: "center",
-        gap: token("{components.alert.sizes.gap}"),
-        padding: `${token("{components.alert.sizes.padding-y}")} ${token("{components.alert.sizes.padding-x}")}`,
-        borderRadius: token("{components.alert.sizes.border-radius}"),
-        backgroundColor: entry.background ? token(entry.background) : undefined,
-        boxShadow: entry.border ? `inset 0 0 0 ${BORDER_WIDTH} ${token(entry.border)}` : undefined,
-        ...style,
-      }}
-    >
-      {icon ? <Icone nom={entry.iconName} taille={ICON_SIZE} couleur={token(entry.icon)} /> : null}
-      <div style={{ display: "flex", flexGrow: 1, flexDirection: "column", justifyContent: "center", alignItems: "flex-start" }}>
+    <div {...natifs} className={natifs.className} style={{ ...racine, ...contourDeSecours, ...style }}>
+      {icon ? (
+        <span
+          style={{
+            display: "inline-flex",
+            color: peinture.foreground,
+            fill: peinture.foreground,
+          }}
+        >
+          <Icon size={size} glyph={peinture.icone} />
+        </span>
+      ) : null}
+      <div style={libelle}>
         {title ? (
           <span
-            style={{
-              color: token(entry.foreground),
-              fontFamily: token("{primitives.fontfamily.base}"),
-              fontSize: token("{typography.body.large.fontsize}"),
-              fontWeight: token("{typography.body.large.fontweight}") as unknown as number,
-              lineHeight: token("{typography.body.large.lineheight}"),
-              letterSpacing: token("{typography.body.large.letterspacing}"),
-            }}
+            style={{ ...TYPOGRAPHIE_TITRE, color: peinture.foreground, fill: peinture.foreground }}
           >
-            {titleContent}
+            {titre}
           </span>
         ) : null}
         <span
-          style={{
-            color: token(entry.foreground),
-            fontFamily: token("{primitives.fontfamily.base}"),
-            fontSize: token("{typography.body.small.fontsize}"),
-            fontWeight: token("{typography.body.small.fontweight}") as unknown as number,
-            lineHeight: token("{typography.body.small.lineheight}"),
-            letterSpacing: token("{typography.body.small.letterspacing}"),
-          }}
+          style={{ ...TYPOGRAPHIE_DESCRIPTION, color: peinture.foreground, fill: peinture.foreground }}
         >
           {children}
         </span>
       </div>
-      {action ? (
-        <div style={{ display: "flex", alignSelf: "stretch", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
-          <Button
-            color={severity}
-            variant="text"
-            size="small"
-            iconLeft={false}
-            iconRight={false}
-            label
-            {...actionButtonProps}
-          >
-            {actionButtonProps?.children ?? "Action"}
+      <div style={actionSlot}>
+        {action ? (
+          <Button color={peinture.bouton} variant="text">
+            {libelleAction}
           </Button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </div>
   );
 }

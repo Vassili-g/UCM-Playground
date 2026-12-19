@@ -1,0 +1,21 @@
+/*
+ * État :hover de la pièce « .Pastille » : le sélecteur publié par son stateModel.
+ * Deux vues exactes se partagent la place ; le survol montre la seconde.
+ */
+.stresstest-pastille__defaut,
+.stresstest-pastille__survol {
+  display: flex;
+  flex-direction: column;
+}
+
+.stresstest-pastille__survol {
+  display: none;
+}
+
+.stresstest-pastille:hover .stresstest-pastille__defaut {
+  display: none;
+}
+
+.stresstest-pastille:hover .stresstest-pastille__survol {
+  display: flex;
+}
