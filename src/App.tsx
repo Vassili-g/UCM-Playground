@@ -8,6 +8,8 @@ import type { AlertType, AlertVariant } from "./components/Alert/Alert";
 import { Icon } from "./components/Icon/Icon";
 import { TileLink } from "./components/TileLink/TileLink";
 import type { TileLinkVariant } from "./components/TileLink/TileLink";
+import { StressTest } from "./components/StressTest/StressTest";
+import type { StressTestCelluleSize, StressTestSelected, StressTestVariant } from "./components/StressTest/StressTest";
 
 function Menu<T extends string>({
   libelle,
@@ -151,6 +153,60 @@ function SectionTileLink() {
   );
 }
 
+const STRESSTEST_VARIANTS: readonly StressTestVariant[] = ["info", "success", "warning"];
+const STRESSTEST_CELLULE_SIZES: readonly StressTestCelluleSize[] = ["small", "large"];
+const STRESSTEST_SELECTED: readonly StressTestSelected[] = ["false", "true"];
+const STRESSTEST_PASTILLE_SIZES = ["small", "medium", "large", "extra-large"] as const;
+
+function SectionStressTest() {
+  const [color, setColor] = useState<ButtonColor>("primary");
+  const [buttonAExposerVariant, setButtonAExposerVariant] = useState<ButtonVariant>("contained");
+  const [size, setSize] = useState<StressTestCelluleSize>("small");
+  const [selected, setSelected] = useState<StressTestSelected>("true");
+  const [avecPuce, setAvecPuce] = useState(false);
+  const [cellule2Size, setCellule2Size] = useState<StressTestCelluleSize>("small");
+  const [cellule2Selected, setCellule2Selected] = useState<StressTestSelected>("false");
+  const [cellule2AvecPuce, setCellule2AvecPuce] = useState(true);
+  const [pastilleSize, setPastilleSize] = useState<(typeof STRESSTEST_PASTILLE_SIZES)[number]>("small");
+
+  return (
+    <Section
+      titre="StressTest"
+      aide="Trois variants du contrat (info, success, warning). Le Button à exposer ne vaut que pour info ; les cellules, pour success ; la pastille, pour success et warning (survol pour son état hover). Large + true n'a aucune variante de .Cellule : la cellule ne se rend pas."
+      controles={
+        <>
+          <Menu libelle="Button à exposer : color" valeur={color} options={BUTTON_COLORS} onChange={setColor} />
+          <Menu libelle="Button à exposer : variant" valeur={buttonAExposerVariant} options={BUTTON_VARIANTS} onChange={setButtonAExposerVariant} />
+          <Menu libelle="Cellule : size" valeur={size} options={STRESSTEST_CELLULE_SIZES} onChange={setSize} />
+          <Menu libelle="Cellule : selected" valeur={selected} options={STRESSTEST_SELECTED} onChange={setSelected} />
+          <Bascule actif={avecPuce} libelle="Cellule : avecPuce" onChange={setAvecPuce} />
+          <Menu libelle="Cellule 2 : size" valeur={cellule2Size} options={STRESSTEST_CELLULE_SIZES} onChange={setCellule2Size} />
+          <Menu libelle="Cellule 2 : selected" valeur={cellule2Selected} options={STRESSTEST_SELECTED} onChange={setCellule2Selected} />
+          <Bascule actif={cellule2AvecPuce} libelle="Cellule 2 : avecPuce" onChange={setCellule2AvecPuce} />
+          <Menu libelle="Pastille : taille de l'icône" valeur={pastilleSize} options={STRESSTEST_PASTILLE_SIZES} onChange={setPastilleSize} />
+        </>
+      }
+    >
+      {STRESSTEST_VARIANTS.map((variant) => (
+        <Case key={variant} titre={variant}>
+          <StressTest
+            variant={variant}
+            color={color}
+            buttonAExposerVariant={buttonAExposerVariant}
+            size={size}
+            selected={selected}
+            avecPuce={avecPuce}
+            cellule2Size={cellule2Size}
+            cellule2Selected={cellule2Selected}
+            cellule2AvecPuce={cellule2AvecPuce}
+            pastilleSize={pastilleSize}
+          />
+        </Case>
+      ))}
+    </Section>
+  );
+}
+
 const MARQUES =["intencial", "marque-2"] as const;
 
 export function App() {
@@ -173,6 +229,7 @@ export function App() {
       <SectionButton />
       <SectionAlert />
       <SectionTileLink />
+      <SectionStressTest />
     </main>
   );
 }
