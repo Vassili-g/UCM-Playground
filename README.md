@@ -41,7 +41,7 @@ disponible, notez que les icônes n'ont pas été jugées.
 
 `Icon`, `Button`, `TileLink` et `Alert` sont en **15.0**, exportés le 16 décembre
 2026. `StressTest` est encore en **13.0**. Le fichier de tokens est au format **4**.
-Le CLI est épinglé en **0.4.143** et l'adaptateur TypeScript en **0.3.144** dans
+Le CLI est épinglé en **0.4.165** et l'adaptateur TypeScript en **0.3.165** dans
 [package.json](./package.json) ; le [workflow](./.github/workflows/ucm.yml)
 lance le CLI installé. Ces versions décrivent le corpus de recette ; elles peuvent différer du build de Toolkit.
 
